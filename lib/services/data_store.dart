@@ -46,83 +46,8 @@ class DataStore extends ChangeNotifier {
       _updateStreak(project);
     }
 
-    // ── DEMO DATA (remove before release) ──
-    _projects.clear();
-    _sessions.clear();
-    _loadDemoData();
-
     _initialized = true;
     notifyListeners();
-  }
-
-  void _loadDemoData() {
-    final now = DateTime.now();
-
-    // Projects
-    final p1 = Project(
-      id: 'demo_1',
-      name: 'An\u00e1lise Real \u2014 Rudin',
-      category: 'Mathematics',
-      goal: 'Completar cap\u00edtulos 1-8 com todos os exerc\u00edcios',
-      difficulty: Difficulty.hard,
-      createdAt: now.subtract(const Duration(days: 47)),
-      totalSessions: 18,
-      totalSeconds: 64800, // 18h
-      streak: 5,
-    );
-    final p2 = Project(
-      id: 'demo_2',
-      name: 'Arquitetura de Apps Flutter',
-      category: 'Programming',
-      goal: 'Construir app com arquitetura limpa para produ\u00e7\u00e3o',
-      difficulty: Difficulty.medium,
-      createdAt: now.subtract(const Duration(days: 32)),
-      totalSessions: 12,
-      totalSeconds: 39600, // 11h
-      streak: 3,
-    );
-    final p3 = Project(
-      id: 'demo_3',
-      name: 'Medita\u00e7\u00f5es \u2014 Marco Aur\u00e9lio',
-      category: 'Philosophy',
-      goal: 'Ler e anotar todos os 12 livros',
-      difficulty: Difficulty.easy,
-      createdAt: now.subtract(const Duration(days: 21)),
-      totalSessions: 7,
-      totalSeconds: 15120, // 4.2h
-      streak: 2,
-    );
-
-    _projects = [p1, p2, p3];
-
-    // Sessions spread across several days
-    _sessions = [
-      // Today
-      DeepSession(id: 'd01', projectId: 'demo_1', projectName: p1.name, startedAt: now.subtract(const Duration(hours: 2)), durationSeconds: 5400, workedOn: 'Cap\u00edtulo 6: Sequ\u00eancias e S\u00e9ries de Fun\u00e7\u00f5es', understood: 'Converg\u00eancia uniforme vs converg\u00eancia pontual', output: 'Exerc\u00edcios 6.1-6.5 resolvidos'),
-      DeepSession(id: 'd02', projectId: 'demo_2', projectName: p2.name, startedAt: now.subtract(const Duration(hours: 5)), durationSeconds: 3600, workedOn: 'Refatora\u00e7\u00e3o do gerenciamento de estado', understood: 'Tradeoffs do padr\u00e3o singleton com ChangeNotifier', output: 'Implementa\u00e7\u00e3o do FocusGuardProvider'),
-      // Ontem
-      DeepSession(id: 'd03', projectId: 'demo_1', projectName: p1.name, startedAt: now.subtract(const Duration(days: 1, hours: 3)), durationSeconds: 4200, workedOn: 'Cap\u00edtulo 5: Diferencia\u00e7\u00e3o', understood: 'Demonstra\u00e7\u00e3o do teorema do valor m\u00e9dio', output: 'Exerc\u00edcios 5.10-5.15 completados'),
-      DeepSession(id: 'd04', projectId: 'demo_3', projectName: p3.name, startedAt: now.subtract(const Duration(days: 1, hours: 6)), durationSeconds: 2400, workedOn: 'Livro VII \u2014 Medita\u00e7\u00f5es', understood: 'A disciplina do assentimento', output: 'Anota\u00e7\u00f5es dos cap\u00edtulos 7.1-7.22'),
-      // 2 dias atr\u00e1s
-      DeepSession(id: 'd05', projectId: 'demo_1', projectName: p1.name, startedAt: now.subtract(const Duration(days: 2, hours: 4)), durationSeconds: 3600, workedOn: 'Cap\u00edtulo 5: Diferencia\u00e7\u00e3o', understood: 'Deriva\u00e7\u00e3o da regra de L\'H\u00f4pital', output: 'Exerc\u00edcios 5.1-5.9'),
-      DeepSession(id: 'd06', projectId: 'demo_2', projectName: p2.name, startedAt: now.subtract(const Duration(days: 2, hours: 7)), durationSeconds: 4800, workedOn: 'Sistema de temas e modo escuro', understood: 'Padr\u00e3o ThemeExtension no Material 3', output: 'Implementa\u00e7\u00e3o completa do AxiomTheme'),
-      // 3 dias atr\u00e1s
-      DeepSession(id: 'd07', projectId: 'demo_2', projectName: p2.name, startedAt: now.subtract(const Duration(days: 3, hours: 2)), durationSeconds: 3000, workedOn: 'Arquitetura de navega\u00e7\u00e3o', understood: 'IndexedStack vs Navigator 2.0', output: 'AppShell com navbar de vidro'),
-      DeepSession(id: 'd08', projectId: 'demo_3', projectName: p3.name, startedAt: now.subtract(const Duration(days: 3, hours: 5)), durationSeconds: 1800, workedOn: 'Livro VI \u2014 Medita\u00e7\u00f5es', understood: 'A imperman\u00eancia de todas as coisas', output: 'Passagens-chave destacadas'),
-      // 5 dias atr\u00e1s
-      DeepSession(id: 'd09', projectId: 'demo_1', projectName: p1.name, startedAt: now.subtract(const Duration(days: 5, hours: 3)), durationSeconds: 5400, workedOn: 'Cap\u00edtulo 4: Continuidade', understood: 'Rela\u00e7\u00e3o entre compacidade e continuidade', output: 'Todos os exerc\u00edcios do cap\u00edtulo feitos'),
-      // 7 dias atr\u00e1s
-      DeepSession(id: 'd10', projectId: 'demo_1', projectName: p1.name, startedAt: now.subtract(const Duration(days: 7, hours: 4)), durationSeconds: 3600, workedOn: 'Cap\u00edtulo 3: Sequ\u00eancias Num\u00e9ricas', understood: 'Sequ\u00eancias de Cauchy em espa\u00e7os m\u00e9tricos', output: 'Notas e exerc\u00edcios 3.1-3.12'),
-      // 10 dias atr\u00e1s
-      DeepSession(id: 'd11', projectId: 'demo_2', projectName: p2.name, startedAt: now.subtract(const Duration(days: 10, hours: 2)), durationSeconds: 4200, workedOn: 'Camada de persist\u00eancia de dados', understood: 'SharedPreferences para armazenamento leve', output: 'DataStore singleton com serializa\u00e7\u00e3o JSON'),
-      // 14 dias atr\u00e1s
-      DeepSession(id: 'd12', projectId: 'demo_3', projectName: p3.name, startedAt: now.subtract(const Duration(days: 14, hours: 6)), durationSeconds: 2100, workedOn: 'Livro III \u2014 Medita\u00e7\u00f5es', understood: 'O conceito da cidadela interior', output: 'Reflex\u00f5es pessoais escritas'),
-    ];
-
-    // Recalculate streaks
-    for (final project in _projects) {
-      _updateStreak(project);
-    }
   }
 
   // --- Projects ---
